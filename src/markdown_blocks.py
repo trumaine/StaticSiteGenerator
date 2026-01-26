@@ -138,3 +138,11 @@ def quote_to_html_node(block):
     content = " ".join(new_lines)
     children = text_to_children(content)
     return ParentNode("blockquote", children)
+
+
+def extract_title(markdown):
+    heading = r"^#\s(.+)$"
+    match = re.search(heading, markdown, re.MULTILINE)
+    if match is None:
+        raise ValueError("title not found")
+    return match.group(1)
