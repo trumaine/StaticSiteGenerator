@@ -24,8 +24,8 @@ def generate_page(from_path, template_path, dest_path, basepath):
     title = extract_title(markdown)
     template = template.replace(r"{{ Title }}", title)
     template = template.replace(r"{{ Content }}", content)
-    template = template.replace('href="/', "href=" + basepath)
-    template = template.replace('src="/', "src=" + basepath)
+    template = template.replace('href="/', 'href="' + basepath)
+    template = template.replace('src="/', 'src="' + basepath)
     write_file_content(dest_path, template)
 
 
